@@ -1,0 +1,74 @@
+SQL Agent
+
+Overview
+
+SQL Agent is an AI-powered assistant that lets non-technical business users ask questions in natural language and receive accurate, explainable SQL queries and result summaries. The agent bridges the gap between business intent and data access, reducing analyst bottlenecks and accelerating decision-making.
+
+Problem
+
+- Business users lack SQL skills needed to extract insights from databases.
+- Data teams become a bottleneck for routine reporting requests.
+- Time-to-insight is slow, and analysts are overloaded by repetitive queries.
+
+Solution
+
+An AI agent that:
+- Accepts plain-English questions and context (time range, granularity, filters).
+- Generates schema-aware SQL tailored to the target database.
+- Optionally executes the SQL using a least-privilege, read-only connection.
+- Returns a result preview plus a concise, human-friendly explanation of findings.
+- Supports follow-up clarification and iterative refinement.
+
+Business Value
+
+- Democratizes data access across non-technical stakeholders.
+- Reduces dependency on analysts for routine reports.
+- Speeds business decisions by delivering fast, actionable insights.
+
+Key Features (MVP)
+
+- Natural-language query input with example prompts and templates.
+- Schema inspection and grounding to ensure correct table/column usage.
+- SQL generation with validation, linting, and execution guards (timeouts, row limits).
+- Human-readable explanation of results and the generated SQL.
+- Audit logging of queries, user, timestamp, and execution metadata.
+- Basic RBAC and column-level masking for sensitive fields.
+
+High-level Architecture
+
+- Frontend: lightweight UI (React/Streamlit) for queries and results.
+- API: service (FastAPI/Express) that orchestrates prompts, schema retrieval, and execution.
+- NL→SQL: LLM with prompt templates + schema embeddings or retrieval augmentation.
+- SQL Runner: isolated, read-only DB connection with sandboxing and limits.
+- Storage: metadata DB for audits; optional vector DB for schema embeddings.
+
+MVP Scope
+
+- Support a single DB type (e.g., Postgres) and one schema.
+- Provide NL→SQL generation, show SQL, and execute read-only queries.
+- Implement basic safety (timeouts, row limits) and simple auth.
+
+Success Metrics
+
+- % of user queries executed without analyst edits.
+- Reduction in analyst ticket volume for ad-hoc reports.
+- Time-to-insight for common queries.
+- User satisfaction rating for explanations.
+
+Risks & Mitigations
+
+- Incorrect SQL: use schema grounding, show SQL before execution, and default to read-only mode.
+- Data leakage: enforce column/row ACLs and mask sensitive columns.
+- Model hallucination: retrieval-augmented prompts and visibility into generated SQL.
+- Cost/latency: cache frequent queries and limit model calls.
+
+Next Steps
+
+1. Prototype NL→SQL pipeline for Postgres with schema introspection.
+2. Build minimal UI to submit questions and view SQL + results.
+3. Run user tests with 10 representative business questions.
+4. Add audit logging, RBAC, and safety checks.
+
+Contact
+
+This file summarizes the idea and initial plan for the SQL Agent MVP.
